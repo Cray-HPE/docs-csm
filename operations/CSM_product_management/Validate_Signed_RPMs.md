@@ -23,47 +23,42 @@ The RPMs will vary on compute, application, worker, master, and storage nodes. C
         Find the key and write it to a file.
 
         ```bash
-        kubectl -n services get secrets hpe-signing-key -o jsonpath='{.data.gpg-pubkey}' | base64 -d | tee hpe-signing-key.asc
+        kubectl -n services get secrets hpe-signing-key -o jsonpath='{.data.hpe-signing-key-dst-2026\.asc}' | base64 -d | tee hpe-signing-key-dst-2026.asc
         ```
 
         Example output:
 
         ```text
         -----BEGIN PGP PUBLIC KEY BLOCK-----
-        Version: GnuPG v2.0.22 (GNU/Linux)
-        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
-        =pzE0
+
+        mQINBGi4alMBEACpKTCFgxFEOVBH7ZQWRDXbGMUZXmOn63+HVvLZsRncPeQ0A7qX
+        4Bb4x1r7919yk0J9UB6Dt0ckEyaBGpxHSVkzodqZEbFRmkTuFCGALsFiUQlWasRR
+        WU/TybRaKSXAoESxVQpttwCiWgh27N7Q2iCycYCWInaDmWhbn8aWNgMqxY+9wEKC
+        53U7kXKbkK+2LrFV5jcZ1UJkDlceAbRpQOkerJOemviFC0YCzRS/zDdc1SfRBv5R
+        grGSClVAEPuEUQt0ueCHQhsveGk2wy2RSnwQRb0KAFyC/VFh4SotWfLMuUfqib3O
+        1XaOYH9KybOCbuHi5M0gtweBFJ0b5ZQXqromXhkMPCsPQ8ti23iWr0cBTZcPWN6I
+        K7+GyGEFKZvJTiIIEeY+UrBUFLiuWQIL2Q/rZCdDErv7DC8jFqotml6TVoVoEk/X
+        mERw+oKkQyJ78djfVwwWKos652XUzNIryBtKJGq1HPkWofBe7fT4ml/N7NAIXmdy
+        X1N8a9+d1h/7CROq4aeD7E+jqVhQfnGup7RAvoPKyUeSjsHN7olcHQxjYE5qIChP
+        SpKgX+d3fNYuwKHUYyDxXRFFnfUOl2WIYAqG9csmkN2xxiiIbP5N7UuQQZS77paz
+        2zsTWv7R7NzwTGXzBlTyMTsRu2zDV0mF5mgVlnQRuI5HTyvQfe3eyAESMQARAQAB
+        tD5IZXdsZXR0IFBhY2thcmQgRW50ZXJwcmlzZSBDb21wYW55IDIwMjUtMy0yNyA8
+        c2lnbmluZ0BocGUuY29tPokCVwQTAQgAQRYhBA5vLhwzKeKMCiWCjBe9p8IZz7Nz
+        BQJouGpTAhsDBQkF8c8sBQsJCAcCAiICBhUKCQgLAgQWAgMBAh4HAheAAAoJEBe9
+        p8IZz7NzFckP/23f8va+JUuYEPqMG6pDbXeLFdTZ/9/YlARnQSSLNz18GAiFMttZ
+        BHagGrf6YKEUn0Yzmoww/4swUd5Mo6pOIuMpjf2lVHNp5qXtKR0++HQsUEq6RiBW
+        GYXrDSm20fXoUj8U52nlFLpZ/LfzkR2Vl3wSRhQH+YhCLjzNo4Rm/NECRdyioX4B
+        Azw+El+qre5fWnkoCPg8lR5agX3Wq4yxbprQRELG6e7xpktHWWQOHvz49pLzYtRa
+        wWQgEPiTMDVs5t+ly7SNzETlxMMIfBXgKaId55uCQY+gMXz6dzXHwqIUDdidlyZY
+        il3zxSeqGnMjrGl62ayIVx/BAwEWGAIseDj8LZnswEZt3IN9fbYiwsUist11vWsZ
+        DQcohYlXs/E+Yu0v9JylyYna/SKFW4yWqd2/hY/946VIcQv9ieiTMaYPnVUVn4c7
+        d82/Rpb8btQwagI31HrRFX61aHy6eBU+KWuGQf5WW9/LFj7fzCjxXv8YkNUA57pC
+        8cFVLLRElHRiEMQVDmyFccTFvhrqpmjkma98duBh6l7xYm0lBVyVEUPOrl/DZYaj
+        OkqtF6jpZ6Iudvp1yy5Zz0yOSYCAsxqKdxRHfqBSPy0aVBNEmRNvPI9htSzFTEfy
+        rxTFRzFlBKy/YJJaaC1cvtV/sY7bbq7p9GVdyJ0vInXkTtrG5AT5++fk
+        =VP2C
         -----END PGP PUBLIC KEY BLOCK-----
+        
         ```
 
 1. (`ncn-mw#`) Verify that HPE is the issuer of the signed packages.
