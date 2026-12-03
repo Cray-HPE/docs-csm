@@ -8,6 +8,7 @@ This document provides guidance on how to troubleshoot Cilium-related issues in 
 - [Inspect Cilium logs](#inspect-cilium-logs)
 - [Cilium monitoring](#cilium-monitoring)
 - [Troubleshooting using Hubble](#troubleshooting-using-hubble)
+- [Renewing mTLS Certificates after expiry](#renewing-mtls-certificates-after-expiry)
 
 ## Check Cilium status
 
@@ -161,7 +162,7 @@ See the [Cilium and Hubble Monitoring](../operations/system_management_health/Ci
 For more information on using the Hubble CLI, see the
 [Hubble CLI documentation](https://docs.cilium.io/en/stable/observability/hubble/hubble-cli/).
 
-## Renewing Hubble Relay Certificates
+## Renewing mTLS Certificates after expiry
 
 Cilium Hubble Relay is a relay server for aggregating and exposing Hubble observability data.
 This runs as a deployment by name `hubble-relay` in Kubernetes under the `kube-system` namespace.
@@ -228,9 +229,14 @@ The validity of the certificates is 365 days and the certificates are *not* auto
     notAfter=Sep  2 10:25:21 2027 GMT
     ```
 
-1. (`ncn-m001#`) Rollout restart the Deployment and DaemonSet using the certificates to ensure they use the new certificates:
+1. (`ncn-m001#`) Rollout restart the Deployment and DaemonSet using the certificates to ensure they mount the new certificates:
 
     ```bash
     kubectl rollout restart deployment/hubble-relay -n kube-system
     kubectl rollout restart daemonset/cilium -n kube-system
     ```
+
+1. (`ncn-m001#`) Wait for 5 minutes for the rollout to complete and then check [Cilium status](#check-cilium-status).
+
+
+   
