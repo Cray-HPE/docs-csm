@@ -41,4 +41,5 @@ Run these commands on `ncn-m001`.
    ```bash
    kubectl get cm -n services cfs-default-ansible-cfg -o yaml
    ```
-   The old values before the CFS Operator upgrade should be reflected in the Ansible Configuration.
+
+    The old values before the CFS Operator upgrade should be reflected in the Ansible Configuration.
