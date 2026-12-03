@@ -72,7 +72,7 @@ This patch includes many fixes and improvements for CMS.
 
 * Bugs Fixed
     * Fixed frequent ConMan restarts triggered by changes detected in River passwords, which resulted in missing ConMan logs.
-    * Preserved the Ansible profiling setting across upgrades by backing up and restoring its value before upgrading the CFS Operator Helm chart.
+    * Preserved the Ansible configuration setting across upgrades by backing up its value stored in the ConfigMap (`cfs-default-ansible-cfg`) before upgrading the CFS Operator Helm chart. [Fix any warning messages reported](./troubleshooting/known_issues/CFS_Ansible_Config_Restoration_Fails.md) during restoration. 
 
 * Security fixes
     * Remediated CVEs across CMS services: CFS Batcher, CFS `hwsync` agent, CFS Operator, Cray AEE(`ansible-execution-environment`),
@@ -93,7 +93,7 @@ This patch includes many fixes and documentation improvements for HMS.
 
 * Major Documentation Updates
     * `CAST-40712`: Procedure to update SNMP credentials for existing switches.
-    * Updates to various operational procedures in HMS including system power off, SDU diagnostics, NCN dumps, compute blade replacement and removing duplicate detected events from hsm postgres database.
+    * Updates to various operational procedures in HMS including system power off, SDU diagnostics, NCN dumps, compute blade replacement and removing duplicate detected events from HSM Postgres database.
 
 ### Base platform components (PET)
 
@@ -105,7 +105,7 @@ This patch includes many fixes and documentation improvements for base platform 
 
 * Major Documentation Updates
     * `CASMTRIAGE-9118`: Added a procedure to diagnose and resolve a Kubernetes encryption status mismatch
-    * `CASMPET-7723`: Updated PostgresqlHighRollbackRate section of Prometheus Alerts troubleshooting page to include keycloak-postgres
+    * `CASMPET-7723`: Updated `PostgresqlHighRollbackRate` section of Prometheus Alerts troubleshooting page to include `keycloak-postgres`
 
 ### Rack Resiliency (RR)
 
