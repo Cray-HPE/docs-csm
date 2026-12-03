@@ -57,10 +57,10 @@ This patch includes many fixes and improvements for CMS.
 * Improvements
     * Improved Kafka reliability in the CFS API server and [CFS Operator](operations/configuration_management/CFS_Operator.md).
     * Significantly faster [CFS session](operations/configuration_management/CFS_Sessions.md) creation.
-    * Improved debug logging by the Kafka operations(CASMCMS-9634), CFS API server, CFS Operator, and [CFS Batcher](operations/configuration_management/CFS_Batcher.md).
+    * Improved debug logging by the Kafka operations(`CASMCMS-9634`), CFS API server, CFS Operator, and [CFS Batcher](operations/configuration_management/CFS_Batcher.md).
     * Minor performance improvements to session filtering (used when performing bulk list, patch, or delete operations on sessions).
-    * CASMCMS-9646(CAST-39551): Improve CFS Batcher reliability with regards to system clock changes.
-    * CASMCMS-9633: Make Kafka `ProducerWrapper` thread safe.
+    * `CASMCMS-9646(CAST-39551)`: Improve CFS Batcher reliability with regards to system clock changes.
+    * `CASMCMS-9633`: Make Kafka `ProducerWrapper` thread safe.
 
 * Known issues fixed:
     * [CFS Batcher Can Be Slow To See Updated CFS Options](troubleshooting/known_issues/CFS_Batcher_Can_Be_Slow_To_See_Updated_CFS_Options.md)
@@ -74,16 +74,16 @@ This patch includes many fixes and improvements for CMS.
 
 * Bugs Fixed
     * `CASMTRIAGE-9260 (CAST-40271)`: Fixed frequent ConMan restarts triggered by changes detected in River passwords, which resulted in missing ConMan logs.
-    * `CASMCMS-9627(CAST-39551)`: multiple cfs sessions targeting the same host
+    * `CASMCMS-9627(CAST-39551)`: multiple `cfs` sessions targeting the same host
     * `CASMTRIAGE-9136`: Back up the Ansible configurations stored in the ConfigMap (`cfs-default-ansible-cfg`) before CFS Operator chart upgrade.
         **Note**: [Fix any warning messages reported during restoration](./troubleshooting/known_issues/CFS_Ansible_Config_Restoration_Fails.md)
 
 * Security fixes
     * `CASMCMS-9631, CASMCMS-9637, CASMCMS-9638, CASMCMS-9639, CASMCMS-9640, CASMCMS-9641`: Remediated CVEs across CMS services: CFS Batcher,
       CFS `hwsync` agent, CFS Operator, Cray AEE(`ansible-execution-environment`), Console node and CSM Configuration and CFS `ara`.
-    
+
 * Important Document Updates
-    * CASMTRIAGE-9170: Added documentation describing the IMS image creation job's missing extended attributes (`xattr`) support, its impact on image builds,
+    * `CASMTRIAGE-9170`: Added documentation describing the IMS image creation job's missing extended attributes (`xattr`) support, its impact on image builds,
       and the workaround to resolve the issue.
     * `CASMCMS-9540/CASMCMS-9541`: [Race condition vulnerabilities in BOS and CFS](./troubleshooting/known_issues/Race_Conditions_in_BOS_and_CFS.md).
     * [Common issues with staging sessions](operations/boot_orchestration/Stage_Changes_with_BOS.md#common-issues-with-staging).
@@ -137,11 +137,11 @@ This patch includes many fixes and documentation updates for iscsi SBPS.
 ### Other Major Documentation Updates
 
 * Procedure to upgrade NCN kernel to higher version between Rapid Release Update and CSM base version during a CSM upgrade
-* CASMTRIAGE-9120: Procedure to perform management host Slingshot NIC firmware update before deploying a new image to worker nodes, avoiding an additional rolling reboot.
+* `CASMTRIAGE-9120`: Procedure to perform management host Slingshot NIC firmware update before deploying a new image to worker nodes, avoiding an additional rolling reboot.
 
 ### Troubleshooting Guides
 
-* CASMTRIAGE-9112: [Race Condition Creating Gitea Repository During IUF deliver-product](troubleshooting/known_issues/iuf_gitea_repo_creation_race_deliver_product.md)
+* `CASMTRIAGE-9112`: [Race Condition Creating Gitea Repository During IUF deliver-product](troubleshooting/known_issues/iuf_gitea_repo_creation_race_deliver_product.md)
 
 ## Upgrade steps
 
