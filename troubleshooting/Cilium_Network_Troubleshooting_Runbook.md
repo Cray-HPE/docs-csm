@@ -47,7 +47,7 @@ Image versions         cilium             artifactory.algol60.net/csm-docker/sta
                        hubble-relay       artifactory.algol60.net/csm-docker/stable/quay.io/cilium/hubble-relay:v1.16.5: 1
                        hubble-ui          artifactory.algol60.net/csm-docker/stable/quay.io/cilium/hubble-ui-backend:v0.13.1: 1
                        hubble-ui          artifactory.algol60.net/csm-docker/stable/quay.io/cilium/hubble-ui:v0.13.1: 1
- ```
+```
 
 All the pods should have `Running` status and the number of `Ready` pods should match the `Desired` count.
 If there are discrepancies, then it may indicate issues with Cilium components.
@@ -160,3 +160,77 @@ See the [Cilium and Hubble Monitoring](../operations/system_management_health/Ci
 
 For more information on using the Hubble CLI, see the
 [Hubble CLI documentation](https://docs.cilium.io/en/stable/observability/hubble/hubble-cli/).
+
+## Renewing Hubble Relay Certificates
+
+Cilium Hubble Relay is a relay server for aggregating and exposing Hubble observability data.
+This runs as a deployment by name `hubble-relay` in Kubernetes under the `kube-system` namespace.
+There are two certificates which are needed for this Deployment to work:
+
+- `hubble-relay-client-certs` (mounted to the `hubble-relay` Deployment)
+- `hubble-server-certs` (mounted to the `cilium` DaemonSet)
+
+The validity of the certificates is 365 days and the certificates are *not* auto renewed after the expiry. It has to be manually renewed using the steps below:
+
+1. (`ncn-m001#`) Check the current validity of the `hubble-relay-client-certs` certificate using the command below:
+
+    ```bash
+    kubectl get secret -n kube-system hubble-relay-client-certs -o json | jq -r '.data."tls.crt" | @base64d' | openssl x509 -noout -enddate
+    ```
+
+    Example output:
+
+    ```text
+    notAfter=Sep  2 10:22:11 2026 GMT
+    ```
+
+1. (`ncn-m001#`) Check the current validity of the `hubble-server-certs` certificate using the command below:
+
+    ```bash
+    kubectl get secret -n kube-system hubble-server-certs -o json | jq -r '.data."tls.crt" | @base64d' | openssl x509 -noout -enddate
+    ```
+
+    Example output:
+
+    ```text
+    notAfter=Sep  2 10:22:11 2026 GMT
+    ```
+
+1. (`ncn-m001#`) Upgrade the Cilium chart with the `--reuse-values` option to renew the certificates.
+
+    ```bash
+    helm upgrade cilium /srv/cray/resources/common/cilium-v1.16.5 -n kube-system --reuse-values
+    ```
+
+    **Note**: It is **mandatory** to use the `--reuse-values` option when upgrading the Cilium release to reuse the last release's values (from current running instance of `Cilium` chart) else it may cause failures.
+
+1. (`ncn-m001#`) Ensure the certificate `hubble-relay-client-certs` is renewed:
+
+    ```bash
+    kubectl get secret -n kube-system hubble-relay-client-certs -o json | jq -r '.data."tls.crt" | @base64d' | openssl x509 -noout -enddate
+    ```
+
+    Example output:
+
+    ```text
+    notAfter=Sep  2 10:25:21 2027 GMT
+    ```
+
+1. (`ncn-m001#`) Ensure the certificate `hubble-server-certs` is renewed:
+
+    ```bash
+    kubectl get secret -n kube-system hubble-server-certs -o json | jq -r '.data."tls.crt" | @base64d' | openssl x509 -noout -enddate
+    ```
+
+    Example output:
+
+    ```text
+    notAfter=Sep  2 10:25:21 2027 GMT
+    ```
+
+1. (`ncn-m001#`) Rollout restart the Deployment and DaemonSet using the certificates to ensure they use the new certificates:
+
+    ```bash
+    kubectl rollout restart deployment/hubble-relay -n kube-system
+    kubectl rollout restart daemonset/cilium -n kube-system
+    ```
