@@ -72,7 +72,7 @@ This patch includes many fixes and improvements for CMS.
 
 * Bugs Fixed
     * Fixed frequent ConMan restarts triggered by changes detected in River passwords, which resulted in missing ConMan logs.
-    * Back up the Ansible configurations stored in the ConfigMap (`cfs-default-ansible-cfg`) before CFS Operator chart upgrade.    
+    * Back up the Ansible configurations stored in the ConfigMap (`cfs-default-ansible-cfg`) before CFS Operator chart upgrade.
         **Note**: [Fix any warning messages reported during restoration.](./troubleshooting/known_issues/CFS_Ansible_Config_Restoration_Fails.md)
 
 * Security fixes

@@ -237,6 +237,3 @@ The validity of the certificates is 365 days and the certificates are *not* auto
     ```
 
 1. (`ncn-m001#`) Wait for 5 minutes for the rollout to complete and then check [Cilium status](#check-cilium-status).
-
-
-   
