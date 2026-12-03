@@ -2,7 +2,7 @@
 
 ## Description
 
-On a System being upgraded to CSM-1.7.1-patch.2, during management nodes rollout stage of IUF,
+On a System being upgraded to `CSM-1.7.1-patch.2`, during management nodes rollout stage of IUF,
 the IUF pre-hook reports a **warning** message during restoration of Ansible configuration from the ConfigMap (`cfs-default-ansible-cfg`).
 
 (`ncn-m001`)
@@ -17,7 +17,7 @@ Example output:
 
 ## Symptoms
 
-During the CSM upgrade to CSM-1.7.1-patch.2, the backed up Ansible configuration in the ConfigMap (`cfs-default-ansible-cfg`) is not restored and the upgrade of the CFS Operator chart restores the Ansible configuration to its default values in the ConfigMap.
+During the CSM upgrade to `CSM-1.7.1-patch.2`, the backed up Ansible configuration in the ConfigMap (`cfs-default-ansible-cfg`) is not restored and the upgrade of the CFS Operator chart restores the Ansible configuration to its default values in the ConfigMap.
 
 ## Solution
 
