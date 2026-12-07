@@ -5,10 +5,11 @@
 1. [Storage node `cloud-init` fails with 'Timed out waiting for device' error](#1-storage-node-cloud-init-fails-with-timed-out-waiting-for-device-error)
 1. [Master node `assign-ncn-images.sh` fails with 'Error: Error received from server: 403 Forbidden'](#2-master-node-assign-ncn-imagessh-fails-with-error-error-received-from-server-403-forbidden)
 1. [Secret `kubeadm-certs` was not found in the `kube-system` Namespace](#3-secret-kubeadm-certs-was-not-found-in-the-kube-system-namespace)
+1. [myenv file not found or has wrong data](#4-myenv-file-not-found-or-has-incomplete-data)
 
 ## 1. Storage node `cloud-init` fails with 'Timed out waiting for device' error
 
-## 1.1. Observed Error
+### 1.1. Observed Error
 
 This error can be observed from a storage node's console.
 
@@ -23,12 +24,12 @@ This error can be observed from a storage node's console.
 [DEPEND] Dependency failed for File System Check on /dev/disk/by-label/CEPHVAR.
 ```
 
-## 1.2. Description
+### 1.2. Description
 
 This error happens when a storage node is being upgraded to a new image outside of the normal CSM major release upgrade.
 This happens because `rd.live.dir` still exists after the node reboots and the node does not pull the new image.
 
-## 1.3. Procedure
+### 1.3. Procedure
 
 1. (`ncn-m001#`) Set `TARGET_NCN` to the storage node hostname for the node that will be booted into a new image.
 
@@ -115,7 +116,7 @@ This happens because `rd.live.dir` still exists after the node reboots and the n
 
 ## 2. Master node `assign-ncn-images.sh` fails with 'Error: Error received from server: 403 Forbidden'
 
-## 2.1. Observed Error
+### 2.1. Observed Error
 
 ```bash
 /usr/share/doc/csm/scripts/operations/node_management/assign-ncn-images.sh -p $MASTER_IMAGE_ID $XNAME
@@ -130,11 +131,11 @@ Try 'cray bss bootparameters list -h' for help.
 Error: Error received from server: 403 Forbidden
 ```
 
-## 2.2. Description
+### 2.2. Description
 
 Cray Command Line Interface (`cray` CLI) is not configured
 
-## 2.3. Procedure
+### 2.3. Procedure
 
 1. (`ncn-mws#`) Initialize the `cray` CLI
 
@@ -172,7 +173,7 @@ Cray Command Line Interface (`cray` CLI) is not configured
 
 ## 3. Secret `kubeadm-certs` was not found in the `kube-system` Namespace
 
-## 3.1. Observed Error
+### 3.1. Observed Error
 
 **Warning:**  While watching the console for `ncn-m003`, you might see an error like this as part of a set of looping messages.
 
@@ -182,12 +183,90 @@ certs: error downloading the secret: Secret "kubeadm-certs" was not found in the
 Please, run `kubeadm init phase upload-certs --upload-certs` on a control plane to generate a new one
 ```
 
-## 3.2. Description
+### 3.2. Description
 
 `Kubeadm` join token missing during NCN rebuild
 
-## 3.3. Procedure
+### 3.3. Procedure
 
 If this happens, then follow the [`Kubeadm` join token missing during NCN rebuild](https://github.com/Cray-HPE/docs-csm/blob/release/1.7/troubleshooting/known_issues/kubeadm_join_token_missing_during_ncn_rebuild.md)
 procedure which includes steps to promote the initial master script which clears the Kubernetes bootstrap tokens, loads them into a `cluster-info` config map
 and regenerates the Kubernetes join scripts in `/etc/cray/kubernetes`, then configures an hourly cronjob to create/update the tokens.  After that the node being rebuilt will have to be power cycled to attempt the rebuild again.
+
+## 4. `myenv` file not found or has incomplete data
+
+### 4.1. Observed Error
+
+1. An error "-bash: `/etc/cray/upgrade/csm/myenv`: No such file or directory" is encountered while executing the script `/etc/cray/upgrade/csm/myenv`.
+
+1. Does not display any values for variables `CSM_RELEASE`, `CSM_ARTI_DIR` and `CSM_REL_NAME`
+
+   ```bash
+   echo $CSM_RELEASE
+   echo $CSM_ARTI_DIR
+   echo $CSM_REL_NAME
+   ```
+
+### 4.2. Description
+
+The `/etc/cray/upgrade/csm/myenv` file is either missing or does not contain the commands required to set variables `CSM_RELEASE`, `CSM_ARTI_DIR`, and `CSM_REL_NAME`.
+
+### 4.3. Procedure
+
+1. Check whether the `/etc/cray/upgrade/csm/myenv` file is present.
+
+    ```bash
+    cat /etc/cray/upgrade/csm/myenv
+    ```
+
+    Follow below procedure if the file is not found or file does not have entry for `CSM_RELEASE`, `CSM_REL_NAME` or `CSM_ARTI_DIR`:
+
+    1. Get the list of CSM versions:
+
+        ```bash
+        csm_version_list=$(sat showrev --products --filter product_name=csm --fields product_version --sort-by product_version --reverse --no-headings --no-borders)
+        ```
+
+    1. Find the latest CSM version from the list:
+
+        ```bash
+        CSM_RELEASE=$(echo "$csm_version_list" | head -n 1 | awk '{print $1}' | grep -Eo '^[^ ]+')
+        ```
+
+    1. Verify the latest CSM version:
+
+        ```bash
+        echo $CSM_RELEASE
+        ```
+
+    1. Write the `CSM_RELEASE` variable into `myenv` file:
+
+        ```bash
+        echo "export CSM_RELEASE=${CSM_RELEASE}" >> /etc/cray/upgrade/csm/myenv
+        ```
+
+    1. Write the `CSM_REL_NAME` variable into `myenv` file:
+
+        ```bash
+        echo "export CSM_REL_NAME=csm-${CSM_RELEASE}" >> /etc/cray/upgrade/csm/myenv
+        ```
+
+    1. Identify the media dir where `CSM_REL_NAME` is avaiable, assign the absolute path of this directory to `CSM_ARTI_DIR` and write this variable to file `myenv`. For example `/etc/cray/upgrade/csm/media/csm171beta-up/csm-1.7.1-p2beta.1`
+
+        ```bash
+        echo "export CSM_ARTI_DIR=MEDIA_DIR_OF_CSM_REL_NAME" >> /etc/cray/upgrade/csm/myenv
+        ```
+
+        **Note:** Replace `MEDIA_DIR_OF_CSM_REL_NAME` with identified absolute path of media directory where CSM_REL_NAME is available.
+
+    Example:
+
+    ```console
+    root@ncn-m001# csm_version_list=$(sat showrev --products --filter product_name=csm --fields product_version --sort-by product_version --reverse --no-headings --no-borders)
+    root@ncn-m001# CSM_RELEASE=$(echo "$csm_version_list" | head -n 1 | awk '{print $1}' | grep -Eo '^[^ ]+')
+    root@ncn-m001# echo $CSM_RELEASE
+    1.7.1
+    root@ncn-m001# echo "export CSM_RELEASE=${CSM_RELEASE}" >> /etc/cray/upgrade/csm/myenv
+    root@ncn-m001# echo "export CSM_REL_NAME=csm-${CSM_RELEASE}" >> /etc/cray/upgrade/csm/myenv
+    root@ncn-m001# echo "export CSM_ARTI_DIR=MEDIA_DIR_OF_CSM_REL_NAME" >> /etc/cray/upgrade/csm/myenv
+    ```
