@@ -5,7 +5,7 @@
 1. [Storage node `cloud-init` fails with 'Timed out waiting for device' error](#1-storage-node-cloud-init-fails-with-timed-out-waiting-for-device-error)
 1. [Master node `assign-ncn-images.sh` fails with 'Error: Error received from server: 403 Forbidden'](#2-master-node-assign-ncn-imagessh-fails-with-error-error-received-from-server-403-forbidden)
 1. [Secret `kubeadm-certs` was not found in the `kube-system` Namespace](#3-secret-kubeadm-certs-was-not-found-in-the-kube-system-namespace)
-1. [myenv file not found or has wrong data](#4-myenv-file-not-found-or-has-incomplete-data)
+1. [`myenv` file not found or has wrong data](#4-myenv-file-not-found-or-has-incomplete-data)
 
 ## 1. Storage node `cloud-init` fails with 'Timed out waiting for device' error
 
