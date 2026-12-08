@@ -879,7 +879,7 @@ The rebuild script handles first-master promotion automatically.
       echo $CSM_ARTI_DIR
       ```
 
-      **Known Issue:** If `/etc/cray/upgrade/csm/myenv` file not found or does not set variables `CSM_RELEASE` and `CSM_ARTI_DIR`, see [`myenv` file not found or has incomplete data](troubleshooting.md#4-myenv-file-not-found-or-has-incomplete-data)
+      **Note:** If `/etc/cray/upgrade/csm/myenv` file not found or does not set variables `CSM_RELEASE` and `CSM_ARTI_DIR`, see [`myenv` file not found or has incomplete data](troubleshooting.md#4-myenv-file-not-found-or-has-incomplete-data)
 
    1. (`ncn-m002#`) Record the xname of the MASTER node.
 

@@ -199,7 +199,7 @@ and regenerates the Kubernetes join scripts in `/etc/cray/kubernetes`, then conf
 
 1. An error "-bash: `/etc/cray/upgrade/csm/myenv`: No such file or directory" is encountered while executing the script `/etc/cray/upgrade/csm/myenv`.
 
-1. Does not display any values for variables `CSM_RELEASE`, `CSM_ARTI_DIR` and `CSM_REL_NAME`
+1. The values for variables `CSM_RELEASE`, `CSM_ARTI_DIR` and `CSM_REL_NAME` are not displayed.
 
    ```bash
    echo $CSM_RELEASE
@@ -219,7 +219,7 @@ The `/etc/cray/upgrade/csm/myenv` file is either missing or does not contain the
     cat /etc/cray/upgrade/csm/myenv
     ```
 
-    Follow below procedure if the file is not found or file does not have entry for `CSM_RELEASE`, `CSM_REL_NAME` or `CSM_ARTI_DIR`:
+    Follow the below procedure if the file is missing or file does not have entry for `CSM_RELEASE`, `CSM_REL_NAME` or `CSM_ARTI_DIR`:
 
     1. Get the list of CSM versions:
 
@@ -251,13 +251,13 @@ The `/etc/cray/upgrade/csm/myenv` file is either missing or does not contain the
         echo "export CSM_REL_NAME=csm-${CSM_RELEASE}" >> /etc/cray/upgrade/csm/myenv
         ```
 
-    1. Identify the media dir where `CSM_REL_NAME` is avaiable, assign the absolute path of this directory to `CSM_ARTI_DIR` and write this variable to file `myenv`. For example `/etc/cray/upgrade/csm/media/csm171beta-up/csm-1.7.1-p2beta.1`
+    1. Identify the media directory where `CSM_REL_NAME` is available, assign the absolute path of this directory to `CSM_ARTI_DIR` and write this variable to file `myenv`. For example `/etc/cray/upgrade/csm/media/csm171beta-up/csm-1.7.1-p2beta.1`.
 
         ```bash
-        echo "export CSM_ARTI_DIR=MEDIA_DIR_OF_CSM_REL_NAME" >> /etc/cray/upgrade/csm/myenv
+        echo "export CSM_ARTI_DIR=path/to/last/installed/csm/dir" >> /etc/cray/upgrade/csm/myenv
         ```
 
-        **Note:** Replace `MEDIA_DIR_OF_CSM_REL_NAME` with identified absolute path of media directory where CSM_REL_NAME is available.
+        **Note:** Replace `path/to/last/installed/csm/dir` with identified absolute path of media directory where CSM_REL_NAME is available.
 
     Example:
 
@@ -268,5 +268,5 @@ The `/etc/cray/upgrade/csm/myenv` file is either missing or does not contain the
     1.7.1
     root@ncn-m001# echo "export CSM_RELEASE=${CSM_RELEASE}" >> /etc/cray/upgrade/csm/myenv
     root@ncn-m001# echo "export CSM_REL_NAME=csm-${CSM_RELEASE}" >> /etc/cray/upgrade/csm/myenv
-    root@ncn-m001# echo "export CSM_ARTI_DIR=MEDIA_DIR_OF_CSM_REL_NAME" >> /etc/cray/upgrade/csm/myenv
+    root@ncn-m001# echo "export CSM_ARTI_DIR=path/to/last/installed/csm/dir" >> /etc/cray/upgrade/csm/myenv
     ```
