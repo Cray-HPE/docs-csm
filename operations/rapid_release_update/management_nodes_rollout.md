@@ -343,7 +343,7 @@ Roll out the new image and CFS configuration to one worker node first and valida
    1. (`ncn-m001#`) Verify that the iSCSI session with `WORKER_CANARY` is logged out.
 
       ```bash
-      pdsh -t10 -f256 -w $APPNODES,$COMPUNODES "iscsiadm -m session"
+      pdsh -t10 -f256 -w $APPNODES,$COMPUNODES "iscsiadm -m session" 2>/dev/null | dshbak -c
       ```
 
       This command should not list the session with `WORKER_CANARY`.
@@ -389,7 +389,7 @@ Roll out the new image and CFS configuration to one worker node first and valida
    1. (`ncn-m001#`) Verify that the iSCSI session is logged in with `WORKER_CANARY`
 
       ```bash
-      pdsh -t10 -f256 -w $APPNODES,$COMPUNODES "iscsiadm -m session"
+      pdsh -t10 -f256 -w $APPNODES,$COMPUNODES "iscsiadm -m session" 2>/dev/null | dshbak -c
       ```
 
       This command should list the session with `WORKER_CANARY`.
@@ -453,7 +453,7 @@ Roll out the new image and CFS configuration to one worker node first and valida
    1. (`ncn-m001#`) Verify that the iSCSI session with `WORKER_CANARY2` is logged out.
 
       ```bash
-      pdsh -t10 -f256 -w $APPNODES,$COMPUNODES "iscsiadm -m session"
+      pdsh -t10 -f256 -w $APPNODES,$COMPUNODES "iscsiadm -m session" 2>/dev/null | dshbak -c
       ```
 
       This command should not list the session with `WORKER_CANARY2`.
@@ -499,7 +499,7 @@ Roll out the new image and CFS configuration to one worker node first and valida
    1. (`ncn-m001#`) Verify that the iSCSI session is logged in with `WORKER_CANARY2`
 
       ```bash
-      pdsh -t10 -f256 -w $APPNODES,$COMPUNODES "iscsiadm -m session"
+      pdsh -t10 -f256 -w $APPNODES,$COMPUNODES "iscsiadm -m session" 2>/dev/null | dshbak -c
       ```
 
       This command should list the session with `WORKER_CANARY2`.
@@ -547,7 +547,7 @@ Roll out the new image and CFS configuration to one worker node first and valida
       1. (`ncn-m001#`) Verify that the iSCSI session with remaining worker nodes is logged out.
 
          ```bash
-         pdsh -t10 -f256 -w $APPNODES,$COMPUNODES "iscsiadm -m session"
+         pdsh -t10 -f256 -w $APPNODES,$COMPUNODES "iscsiadm -m session" 2>/dev/null | dshbak -c
          ```
 
          This command should not list the session with `ISCSI_TARGET_NODES`.
@@ -588,7 +588,7 @@ Roll out the new image and CFS configuration to one worker node first and valida
       1. (`ncn-m001#`) Verify that the iSCSI session with remaining worker nodes is logged in.
 
          ```bash
-         pdsh -t10 -f256 -w $APPNODES,$COMPUNODES "iscsiadm -m session"
+         pdsh -t10 -f256 -w $APPNODES,$COMPUNODES "iscsiadm -m session" 2>/dev/null | dshbak -c
          ```
 
          This command should list the session with `ISCSI_TARGET_NODES`.
@@ -651,6 +651,8 @@ The rebuild script handles first-master promotion automatically.
    echo $CSM_RELEASE
    echo $CSM_ARTI_DIR
    ```
+
+   **Note:** If `/etc/cray/upgrade/csm/myenv` file not found or does not set variables `CSM_RELEASE` and `CSM_ARTI_DIR`, see [`myenv` file not found or has incomplete data](troubleshooting.md#4-myenv-file-not-found-or-has-incomplete-data)
 
 1. (`ncn-m001#`) Update `ncn-m003` and `ncn-m002` while running commands on `ncn-m001`.
 

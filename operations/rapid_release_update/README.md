@@ -30,6 +30,8 @@ SUSE kernel security (CVE) fixes by adding a new CFS layer and rebuilding the im
 
 ## Release notes
 
+[`Rapid-Update-sle15-sp6-162-26.12.01` Release Notes](RRU_26_12_01_162_releasenotes.md)
+
 [`Rapid-Update-sle15-sp6-162-26.11.01` Release Notes](RRU_26_11_01_162_releasenotes.md)
 
 [`Rapid-Update-sle15-sp6-162-26.10.01` Release Notes](RRU_26_10_01_162_releasenotes.md)
@@ -43,7 +45,7 @@ Use only an RRU whose release information explicitly matches the installed CSM a
 
 | Installed CSM base version | Base SLE version | RRU version | Kernel version |
 | --- | --- | --- | --- |
-| 1.6.2 | SLE SP6 | `Rapid-Update-sle15-sp6-162-26.11.01` | 6.4.0-150600.23.143.1 |
+| 1.6.2 | SLE SP6 | `Rapid-Update-sle15-sp6-162-26.12.01` | 6.4.0-150600.23.146.1 |
 
 > **Note:** RRU Version mentioned above is the latest released version. Previous versions can be found in the [Release Notes](#release-notes).
 
