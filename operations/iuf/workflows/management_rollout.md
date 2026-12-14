@@ -627,7 +627,7 @@ Refer to that table and any corresponding product documents before continuing to
       Example Output:
 
       ```toml
-      "x3000c0s7b0n0" "x3000c0s9b0n0" "x3000c0s11b0n0" "x3000c0s4b0n0" "x3000c0s5b0n0"
+      ncn-w001 ncn-w002 ncn-w003 ncn-w004 ncn-w005 
       ```
 
    1. If the `iscsi_worker` label is found, then use the below command to get the list of worker nodes that are enabled as iSCSI targets.
